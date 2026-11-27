@@ -37,7 +37,7 @@ python scripts/acceptance_demo.py         # raw evidence for AC1-AC4 in one run
 | OS / Python | Linux x86_64 / **Python 3.12.16** (`python -V`) |
 | pytest | **9.2.0** with pluggy 1.7.0 |
 | jsonschema | **4.26.0** (jsonschema-specifications 2025.9.1, referencing 0.37.0) |
-| suite | `python -m pytest -v` → **38 passed in 0.37s** |
+| suite | `python -m pytest -v` → **38 passed in 0.39s** |
 
 ```
 $ python -V
@@ -49,7 +49,7 @@ tests/test_dataset_schema.py .....                                       [ 24%]
 tests/test_missing_red_team.py ...                                       [ 32%]
 tests/test_month_boundary.py .....                                       [ 45%]
 tests/test_rules.py ....................                                 [100%]
-============================== 38 passed in 0.37s ==============================
+============================== 38 passed in 0.39s ==============================
 
 $ python scripts/validate_sample.py
 VALID samples/dataset.sample.json against monthly_dataset.schema.json
