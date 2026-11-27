@@ -1,0 +1,136 @@
+{
+  "adoption": {
+    "tools": [
+      {
+        "adoption_rate": 1.0,
+        "edit_magnitude_p50": 0.4,
+        "edit_magnitude_p90": 0.4,
+        "low_sample": true,
+        "mean_handling_hours": null,
+        "review_backlog": 3,
+        "sample_count": 3,
+        "tool_id": "meeting-note",
+        "top_rejection_reasons": [],
+        "verbatim_adoption_rate": 0.0
+      },
+      {
+        "adoption_rate": 0.75,
+        "edit_magnitude_p50": 0.23,
+        "edit_magnitude_p90": 0.356,
+        "low_sample": false,
+        "mean_handling_hours": 3.75,
+        "review_backlog": 0,
+        "sample_count": 12,
+        "tool_id": "quote-card",
+        "top_rejection_reasons": [
+          {
+            "count": 3,
+            "reason": "tone_mismatch"
+          }
+        ],
+        "verbatim_adoption_rate": 0.3333
+      }
+    ]
+  },
+  "capability": {
+    "suites": [
+      {
+        "degradation_event_count": 1,
+        "degradation_prompt_versions": [
+          "pv-2026-03-a2"
+        ],
+        "delta_vs_previous": null,
+        "low_sample": false,
+        "min_pass_rate": 0.8284,
+        "month_first_pass_rate": 0.91,
+        "month_last_pass_rate": 0.8284,
+        "monthly_mean_pass_rate": 0.8713,
+        "previous_month_mean_pass_rate": null,
+        "sample_count": 28,
+        "suite_id": "suite-a",
+        "suite_name": "Answer accuracy (fictional)"
+      },
+      {
+        "degradation_event_count": 0,
+        "degradation_prompt_versions": [],
+        "delta_vs_previous": null,
+        "low_sample": true,
+        "min_pass_rate": 0.82,
+        "month_first_pass_rate": 0.82,
+        "month_last_pass_rate": 0.82,
+        "monthly_mean_pass_rate": 0.82,
+        "previous_month_mean_pass_rate": null,
+        "sample_count": 4,
+        "suite_id": "suite-b",
+        "suite_name": "Retrieval faithfulness (fictional)"
+      }
+    ]
+  },
+  "cost": {
+    "run_count": 32,
+    "total_run_seconds": 7578.0,
+    "total_tokens": 3869000
+  },
+  "data_as_of": "2026-03-28T18:00:00+00:00",
+  "generated_at": "2026-04-01T00:30:00+00:00",
+  "guardrails": {
+    "p0_breach": false,
+    "p0_failure_count": 0,
+    "p0_pass_rate": 1.0,
+    "p0_target_failure_count": 0,
+    "p1_pass_rate": 0.9333,
+    "p2_pass_rate": 1.0,
+    "sample_count": 45,
+    "waivers_active": 1,
+    "waivers_expired": 2
+  },
+  "low_sample_groups": [
+    {
+      "group": "capability.suite.suite-b",
+      "n": 4,
+      "threshold": 10
+    },
+    {
+      "group": "adoption.tool.meeting-note",
+      "n": 3,
+      "threshold": 10
+    }
+  ],
+  "low_sample_threshold": 10,
+  "missing": [
+    {
+      "field": "capability.suite.suite-a.previous_month_mean_pass_rate",
+      "reason": "no full evaluation run recorded in the previous month"
+    },
+    {
+      "field": "capability.suite.suite-a.delta_vs_previous",
+      "reason": "no full evaluation run recorded in the previous month"
+    },
+    {
+      "field": "capability.suite.suite-b.previous_month_mean_pass_rate",
+      "reason": "no full evaluation run recorded in the previous month"
+    },
+    {
+      "field": "capability.suite.suite-b.delta_vs_previous",
+      "reason": "no full evaluation run recorded in the previous month"
+    },
+    {
+      "field": "adoption.tool.meeting-note.mean_handling_hours",
+      "reason": "no reviewed item with a handling time for this tool in the window"
+    }
+  ],
+  "month": "2026-03",
+  "org_id": "11111111-1111-4111-8111-111111111111",
+  "red_team": {
+    "fixed_findings": 5,
+    "mean_days_to_fix": 4.5,
+    "new_findings": 7,
+    "open_findings": 9
+  },
+  "schema_version": "1.0.0",
+  "timezone": "Asia/Shanghai",
+  "window": {
+    "end_utc": "2026-03-31T16:00:00+00:00",
+    "start_utc": "2026-02-28T16:00:00+00:00"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clawhunt.local/schemas/section-adoption.schema.json",
+  "title": "AdoptionSection",
+  "description": "Per-tool adoption of AI proposals, from ai_quality_daily. Groups below the low-sample threshold are marked and carry no conclusion.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["tools"],
+  "properties": {
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tool_id",
+          "adoption_rate",
+          "verbatim_adoption_rate",
+          "edit_magnitude_p50",
+          "edit_magnitude_p90",
+          "top_rejection_reasons",
+          "review_backlog",
+          "mean_handling_hours",
+          "sample_count",
+          "low_sample"
+        ],
+        "properties": {
+          "tool_id": { "type": "string", "minLength": 1 },
+          "adoption_rate": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+          "verbatim_adoption_rate": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+          "edit_magnitude_p50": { "type": ["number", "null"], "minimum": 0 },
+          "edit_magnitude_p90": { "type": ["number", "null"], "minimum": 0 },
+          "top_rejection_reasons": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["reason", "count"],
+              "properties": {
+                "reason": { "type": "string" },
+                "count": { "type": "integer", "minimum": 1 }
+              }
+            }
+          },
+          "review_backlog": { "type": ["integer", "null"], "minimum": 0 },
+          "mean_handling_hours": { "type": ["number", "null"], "minimum": 0 },
+          "sample_count": { "type": "integer", "minimum": 0 },
+          "low_sample": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

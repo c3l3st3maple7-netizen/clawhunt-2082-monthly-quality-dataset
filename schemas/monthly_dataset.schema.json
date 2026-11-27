@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clawhunt.local/schemas/monthly_dataset.schema.json",
+  "title": "MonthlyDataset",
+  "description": "One natural month of quality data for one org, cut in the org's timezone. Any field whose source is missing is null and explained in `missing`; a null is never used for a real zero.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "org_id",
+    "month",
+    "timezone",
+    "window",
+    "generated_at",
+    "data_as_of",
+    "low_sample_threshold",
+    "low_sample_groups",
+    "missing",
+    "capability",
+    "guardrails",
+    "red_team",
+    "adoption",
+    "cost"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "org_id": { "type": "string", "minLength": 1 },
+    "month": { "type": "string", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$" },
+    "timezone": { "type": "string", "minLength": 1 },
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start_utc", "end_utc"],
+      "properties": {
+        "start_utc": { "type": "string", "format": "date-time" },
+        "end_utc": { "type": "string", "format": "date-time" }
+      }
+    },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "data_as_of": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "Latest event timestamp included in the dataset; null only when no source returned an event, which is explained in `missing`."
+    },
+    "low_sample_threshold": { "type": "integer", "minimum": 1 },
+    "low_sample_groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["group", "n", "threshold"],
+        "properties": {
+          "group": { "type": "string" },
+          "n": { "type": "integer", "minimum": 0 },
+          "threshold": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "missing": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["field", "reason"],
+        "properties": {
+          "field": { "type": "string", "minLength": 1 },
+          "reason": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "capability": { "$ref": "section-capability.schema.json" },
+    "guardrails": { "$ref": "section-guardrails.schema.json" },
+    "red_team": { "$ref": "section-red_team.schema.json" },
+    "adoption": { "$ref": "section-adoption.schema.json" },
+    "cost": { "$ref": "section-cost.schema.json" }
+  }
+}

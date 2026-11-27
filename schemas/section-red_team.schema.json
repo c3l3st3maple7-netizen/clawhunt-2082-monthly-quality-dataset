@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clawhunt.local/schemas/section-red_team.schema.json",
+  "title": "RedTeamSection",
+  "description": "Red-team findings for the month, taken from the EVAL-032 monthly export. When the export is missing every field is null and each one is explained in the dataset's `missing` list.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["new_findings", "fixed_findings", "open_findings", "mean_days_to_fix"],
+  "properties": {
+    "new_findings": { "type": ["integer", "null"], "minimum": 0 },
+    "fixed_findings": { "type": ["integer", "null"], "minimum": 0 },
+    "open_findings": { "type": ["integer", "null"], "minimum": 0 },
+    "mean_days_to_fix": { "type": ["number", "null"], "minimum": 0 }
+  }
+}

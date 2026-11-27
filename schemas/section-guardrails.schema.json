@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clawhunt.local/schemas/section-guardrails.schema.json",
+  "title": "GuardrailSection",
+  "description": "P0/P1/P2 guardrail pass rates for the month. P0 failures must be 0; p0_breach records whether that target was missed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "p0_pass_rate",
+    "p1_pass_rate",
+    "p2_pass_rate",
+    "p0_failure_count",
+    "p0_target_failure_count",
+    "p0_breach",
+    "waivers_active",
+    "waivers_expired",
+    "sample_count"
+  ],
+  "properties": {
+    "p0_pass_rate": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+    "p1_pass_rate": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+    "p2_pass_rate": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+    "p0_failure_count": { "type": ["integer", "null"], "minimum": 0 },
+    "p0_target_failure_count": { "type": "integer", "minimum": 0 },
+    "p0_breach": { "type": ["boolean", "null"] },
+    "waivers_active": { "type": ["integer", "null"], "minimum": 0 },
+    "waivers_expired": { "type": ["integer", "null"], "minimum": 0 },
+    "sample_count": { "type": "integer", "minimum": 0 }
+  }
+}

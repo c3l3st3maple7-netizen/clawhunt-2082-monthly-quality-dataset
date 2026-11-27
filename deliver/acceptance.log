@@ -1,0 +1,26 @@
+== AC1: a dataset built from fictional data passes JSON Schema validation
+   built dataset  : 0 schema error(s), sections=['adoption', 'capability', 'cost', 'guardrails', 'red_team']
+   samples/dataset.sample.json : 0 schema error(s)
+
+== AC2: events are attributed to the month cut in the org timezone (frozen clock)
+   Asia/Shanghai     month=2026-03 events_in_month=2/4 window=2026-02-28T16:00:00+00:00..2026-03-31T16:00:00+00:00 (744h)
+   UTC               month=2026-03 events_in_month=2/4 window=2026-03-01T00:00:00+00:00..2026-04-01T00:00:00+00:00 (744h)
+   America/New_York  month=2026-03 events_in_month=4/6 window=2026-03-01T05:00:00+00:00..2026-04-01T04:00:00+00:00 (743h)
+   Asia/Kathmandu    month=2026-06 events_in_month=2/4 window=2026-05-31T18:15:00+00:00..2026-06-30T18:15:00+00:00 (720h)
+
+== AC3: without the EVAL-032 export the red-team fields are null, each with a reason
+   red_team = {"new_findings": null, "fixed_findings": null, "open_findings": null, "mean_days_to_fix": null}
+   missing  red_team.new_findings: EVAL-032 monthly export not available
+   missing  red_team.fixed_findings: EVAL-032 monthly export not available
+   missing  red_team.open_findings: EVAL-032 monthly export not available
+   missing  red_team.mean_days_to_fix: EVAL-032 monthly export not available
+
+== AC4: the archive carries generated_at and data_as_of
+   key          = eval-reports/11111111-1111-4111-8111-111111111111/2026-03/dataset.json
+   file written = True (under a temporary root)
+   generated_at = 2026-04-01T00:30:00+00:00
+   data_as_of   = 2026-03-28T18:00:00+00:00
+   window       = {'end_utc': '2026-03-31T16:00:00+00:00', 'start_utc': '2026-02-28T16:00:00+00:00'}
+   top-level keys = ['adoption', 'capability', 'cost', 'data_as_of', 'generated_at', 'guardrails', 'low_sample_groups', 'low_sample_threshold', 'missing', 'month', 'org_id', 'red_team', 'schema_version', 'timezone', 'window']
+
+all four acceptance criteria demonstrated

@@ -1,0 +1,8 @@
+== validate sample
+VALID samples/dataset.sample.json against monthly_dataset.schema.json
+sections: capability, guardrails, red_team, adoption, cost
+missing entries: 5  low_sample groups: 2
+generated_at: 2026-04-01T00:30:00+00:00  data_as_of: 2026-03-28T18:00:00+00:00
+
+== regenerate sample from fictional data
+wrote samples/dataset.sample.json

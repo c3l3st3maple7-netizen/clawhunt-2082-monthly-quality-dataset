@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clawhunt.local/schemas/section-cost.schema.json",
+  "title": "CostSection",
+  "description": "Evaluation spend for the month: tokens and wall-clock seconds from the EVAL-036 run records.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["total_tokens", "total_run_seconds", "run_count"],
+  "properties": {
+    "total_tokens": { "type": ["integer", "null"], "minimum": 0 },
+    "total_run_seconds": { "type": ["number", "null"], "minimum": 0 },
+    "run_count": { "type": ["integer", "null"], "minimum": 0 }
+  }
+}
