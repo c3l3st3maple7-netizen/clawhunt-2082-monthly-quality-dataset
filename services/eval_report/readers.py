@@ -3,7 +3,7 @@
 Each reader is a ``typing.Protocol``: the builder never imports a concrete
 implementation.  Tickets EVAL-032 (red-team monthly export) and EVAL-036
 (evaluation-cost records) plug in behind :class:`RedTeamReader` and
-:class:`CostReader`; until they exist the fixture readers in ``tests/fixtures``
+:class:`CostReader`; until they exist the fixture readers in ``fixture_sources.py``
 are used.  A reader that cannot answer raises :class:`ReaderUnavailable`, which
 the builder turns into ``null`` plus a reason (never a zero).
 """
