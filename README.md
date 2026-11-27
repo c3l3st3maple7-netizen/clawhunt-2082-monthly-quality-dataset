@@ -28,7 +28,7 @@ python scripts/acceptance_demo.py         # raw evidence for AC1-AC4 in one run
 ./scripts/deliver.sh                      # writes deliver/pytest.log, deliver/schema-validation.log, deliver/acceptance.log
 ```
 
-`python -m pytest -q` on a clean checkout: **37 passed** (see `deliver/pytest.log`).
+`python -m pytest -q` on a clean checkout: **38 passed** (see `deliver/pytest.log`).
 
 ### Verified run (this delivery)
 
@@ -37,19 +37,19 @@ python scripts/acceptance_demo.py         # raw evidence for AC1-AC4 in one run
 | OS / Python | Linux x86_64 / **Python 3.12.16** (`python -V`) |
 | pytest | **9.2.0** with pluggy 1.7.0 |
 | jsonschema | **4.26.0** (jsonschema-specifications 2025.9.1, referencing 0.37.0) |
-| suite | `python -m pytest -v` → **37 passed in 0.40s** |
+| suite | `python -m pytest -v` → **38 passed in 0.37s** |
 
 ```
 $ python -V
 Python 3.12.16
 
 $ python -m pytest -v
-tests/test_archive.py ....                                               [ 10%]
+tests/test_archive.py .....                                              [ 13%]
 tests/test_dataset_schema.py .....                                       [ 24%]
 tests/test_missing_red_team.py ...                                       [ 32%]
 tests/test_month_boundary.py .....                                       [ 45%]
 tests/test_rules.py ....................                                 [100%]
-============================== 37 passed in 0.40s ==============================
+============================== 38 passed in 0.37s ==============================
 
 $ python scripts/validate_sample.py
 VALID samples/dataset.sample.json against monthly_dataset.schema.json
@@ -90,7 +90,7 @@ schemas/               monthly_dataset.schema.json + one schema per section (202
 docs/metric-definitions.md   every metric: window, unit, source field, missing-value rule
 samples/dataset.sample.json  dataset built from fictional data
 scripts/               make_fictional_data.py, validate_sample.py, acceptance_demo.py, deliver.sh
-tests/                 pytest suite (37 tests)
+tests/                 pytest suite (38 tests)
 ```
 
 ## Integration points (dependent tickets not available yet)

@@ -111,3 +111,8 @@ reason, not `0`.
 | `low_sample_threshold` | threshold in force for this build |
 | `low_sample_groups` | `{group, n, threshold}` for every group below the threshold |
 | `missing` | `{field, reason}` for every `null` in the document |
+
+The archive key `eval-reports/{org_id}/{yyyy-mm}/dataset.json` is validated before
+it is built: an `org_id` that is empty, `.`, `..` or contains a separator, and a
+`month` that is not `YYYY-MM`, raise `DatasetConfigError` instead of writing
+somewhere else in the bucket (`test_archive_rejects_an_org_id_that_would_escape_the_prefix`).

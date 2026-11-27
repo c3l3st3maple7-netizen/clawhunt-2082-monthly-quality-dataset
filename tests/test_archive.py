@@ -5,7 +5,7 @@ import json
 from datetime import datetime, timezone
 
 from conftest import FROZEN_NOW, build_dataset
-from services.eval_report.builder import archive_dataset, load_dataset
+from services.eval_report.builder import DatasetConfigError, archive_dataset, load_dataset
 from services.eval_report.fixture_sources import ORG_ID
 from services.eval_report.storage import LocalStorage
 
@@ -54,3 +54,17 @@ def test_storage_rejects_keys_that_escape_the_root(tmp_path):
         except ValueError:
             continue
         raise AssertionError(f"{bad_key} was accepted")
+
+
+def test_archive_rejects_an_org_id_that_would_escape_the_prefix(tmp_path):
+    """The key is built from stored ids, so a bad id must not become a path."""
+    storage = LocalStorage(tmp_path)
+    for bad_org in ("..", "../../etc", "a/b", ""):
+        dataset = build_dataset()
+        dataset.org_id = bad_org
+        try:
+            archive_dataset(dataset, storage)
+        except DatasetConfigError:
+            continue
+        raise AssertionError(f"org_id {bad_org!r} was accepted as an archive key")
+    assert not list(tmp_path.glob("**/dataset.json")), "a rejected key must not write a file"

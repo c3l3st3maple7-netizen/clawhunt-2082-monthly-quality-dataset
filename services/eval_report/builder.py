@@ -406,9 +406,26 @@ def build_monthly_dataset(
     )
 
 
+def _archive_key(dataset: MonthlyDataset) -> str:
+    """The archive key, validated so a bad id cannot escape the report prefix."""
+    org_id = dataset.org_id or ""
+    if (
+        not org_id
+        or org_id in (".", "..")
+        or "/" in org_id
+        or "\\" in org_id
+        or "\x00" in org_id
+        or not _MONTH_RE.fullmatch(dataset.month or "")
+    ):
+        raise DatasetConfigError(
+            f"cannot build an archive key from org_id={dataset.org_id!r} month={dataset.month!r}"
+        )
+    return f"eval-reports/{org_id}/{dataset.month}/dataset.json"
+
+
 def archive_dataset(dataset: MonthlyDataset, storage: Any) -> str:
     """Write ``eval-reports/{org_id}/{yyyy-mm}/dataset.json`` and return its key."""
-    key = f"eval-reports/{dataset.org_id}/{dataset.month}/dataset.json"
+    key = _archive_key(dataset)
     payload = json.dumps(dataset.to_dict(), ensure_ascii=False, indent=2, sort_keys=True)
     storage.write_atomic(key, payload.encode("utf-8"))
     return key
